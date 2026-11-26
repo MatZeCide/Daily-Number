@@ -1,3 +1,4 @@
+#include <stdbool.h>
 #include <stdio.h>
 #include <stdint.h>
 #include <inttypes.h>
@@ -58,6 +59,11 @@ static uint32_t randomFromUID(uint32_t uid)
 static uint32_t randomInRange(uint32_t uid, uint32_t min, uint32_t max)
 {
     return randomFromUID(uid) % (max - min + 1u) + min;
+}
+
+static bool isOdd(uint32_t x)
+{
+    return x % 2;
 }
 
 int main(void)
