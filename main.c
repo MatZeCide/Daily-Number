@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdint.h>
 #include <time.h>
 
 #define PROGRAM_NAME "Daily Number"
@@ -26,9 +27,26 @@ static int getTodayUID(void)
     return t->tm_year * 10000 + t->tm_mon * 100 + t->tm_mday;
 }
 
+/**
+ * Deterministic pseudo-random number generator from a seed.
+ * The same seed gives the same result on every platform.
+ *
+ * @param seed Input value (e.g. today's UID).
+ * @return A 32-bit random value.
+ */
+static uint32_t randomFromSeed(uint32_t seed)
+{
+    seed += 0x9E3779B9u;
+    seed = (seed ^ (seed >> 16)) * 0x85EBCA6Bu;
+    seed = (seed ^ (seed >> 13)) * 0xC2B2AE35u;
+    return seed ^ (seed >> 16);
+}
+
 int main(void)
 {
     puts(PROGRAM_NAME " v" PROGRAM_VERSION);
-    printf("%d\n", getTodayUID());
+    int seed = getTodayUID();
+    printf("UID: %d\n", seed);
+    printf("Number: %d\n", randomFromSeed(seed));
     return 0;
 }
